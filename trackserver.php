@@ -24,9 +24,9 @@ License: GPL2
 2018-10-18 - v4.2.2 - fix critical bug in 4.2/4.2.1
 2018-10-18 - v4.2.1 - dutch translation update
 2018-10-18 - v4.2 - small improvements, leaflet 1.3.4
-2018-10-08 - v4.1 - new features, coding style
-2018-02-23 - v4.0.2 - Bugfix release
-2018-02-23 - v4.0.1 - Bugfix release
+2018-10-08 - v4.1 - some new features and some bugfixes
+2018-02-23 - v4.0.2 - bugfix release
+2018-02-23 - v4.0.1 - bugfix release
 2018-02-22 - v4.0 - new features, bugfixes, leaflet 1.3.1, coding style
 2017-02-28 - v3.0.1 - cache busters for JavaScript files
 2017-02-27 - v3.0 - many new features, bugfixes, leaflet 1.0.3
@@ -38,13 +38,13 @@ License: GPL2
 2015-12-22 - v2.0 - multiple tracks support, other features, leaflet 0.7.7
 2015-09-01 - v1.9 - fixes, user profiles, leaflet 0.7.4, FAQs
 2015-07-29 - v1.8 - a critical bugfix for MapMyTracks
-2015-06-15 - v1.7 - TrackMe 2.0 compatibility, i18n and bugfixes
+2015-06-15 - v1.7 - TrackMe 2.0 compatibility, i18n and bugfix
 2015-04-29 - v1.6 - Bugfixes
 2015-04-15 - v1.5 - Bugfixes
 2015-03-08 - v1.4 - OsmAnd support, other features and bugfixes
-2015-02-28 - v1.3 - features, bugfixes
+2015-02-28 - v1.3 - small improvements, bugfixes
 2015-02-20 - v1.2 - features, performance enhancements and bugfixes
-2015-02-12 - v1.1 - features, bugfixes
+2015-02-12 - v1.1 - features and bugfixes
 2015-02-10 - v1.0 - first official release
 2015-01-02 - v0.9 - first release on wordpress.org
 */
