@@ -113,14 +113,8 @@ class Trackserver_Frontend_Profile {
 				<p class="trak-profile-notice" role="status"><?php echo esc_html( $message ); ?></p>
 			<?php endif; ?>
 
-			<div class="accordion-item trak-profile-accordion-item">
-				<div class="accordion-button">
-					<div class="h6 accordion-header"><?php esc_html_e( 'App passwords', 'trackserver' ); ?></div>
-					<button type="button" class="icon-button -extra-small trak-profile-accordion-toggle" aria-label="<?php echo esc_attr__( 'Toggle App passwords', 'trackserver' ); ?>" aria-expanded="true"><i class="icon"></i></button>
-				</div>
-				<div class="accordion-collapse" style="display:block;">
-					<div class="accordion-body">
-						<section class="trak-profile-section trak-profile-app-passwords">
+			<section class="trak-profile-section trak-profile-app-passwords">
+				<h3><?php esc_html_e( 'App passwords', 'trackserver' ); ?></h3>
 				<p><?php esc_html_e( 'App passwords can be used by supported tracking apps. Permissions control whether a password can read, write or delete tracks.', 'trackserver' ); ?></p>
 				<div class="trak-profile-table-wrap">
 					<table class="trak-profile-table">
@@ -184,19 +178,9 @@ class Trackserver_Frontend_Profile {
 					</fieldset>
 					<p><button type="submit" class="button button-primary"><?php esc_html_e( 'Add app password', 'trackserver' ); ?></button></p>
 				</form>
-						</section>
-					</div>
-				</div>
-			</div>
+			</section>
 
-			<div class="accordion-item trak-profile-accordion-item">
-				<div class="accordion-button">
-					<div class="h6 accordion-header"><?php esc_html_e( 'OsmAnd profile', 'trackserver' ); ?></div>
-					<button type="button" class="icon-button -extra-small trak-profile-accordion-toggle" aria-label="<?php echo esc_attr__( 'Toggle OsmAnd profile', 'trackserver' ); ?>" aria-expanded="false"><i class="icon"></i></button>
-				</div>
-				<div class="accordion-collapse" style="display:none;">
-					<div class="accordion-body">
-						<section class="trak-profile-section trak-profile-osmand">
+			<section class="trak-profile-section trak-profile-osmand">
 				<h3><?php esc_html_e( 'OsmAnd profile', 'trackserver' ); ?></h3>
 				<p><strong><?php esc_html_e( 'Online tracking web address:', 'trackserver' ); ?></strong></p>
 				<div class="trak-profile-url-row">
@@ -218,10 +202,7 @@ class Trackserver_Frontend_Profile {
 				<?php if ( empty( $passwords ) ) : ?>
 					<p><?php esc_html_e( 'Create an app password first to copy the URL with credentials.', 'trackserver' ); ?></p>
 				<?php endif; ?>
-						</section>
-					</div>
-				</div>
-			</div>
+			</section>
 		</div>
 		<script>
 		(function () {
@@ -230,22 +211,6 @@ class Trackserver_Frontend_Profile {
 				root = document.querySelector('.trak-profile:last-of-type');
 			}
 			if (!root) return;
-			root.querySelectorAll('.trak-profile-accordion-item').forEach(function (item) {
-				var toggle = item.querySelector('.trak-profile-accordion-toggle');
-				var panel = item.querySelector('.accordion-collapse');
-				var header = item.querySelector('.accordion-button');
-				if (!toggle || !panel || !header) return;
-				function setOpen(open) {
-					panel.style.display = open ? 'block' : 'none';
-					toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-					item.classList.toggle('is-open', open);
-				}
-				toggle.addEventListener('click', function () { setOpen(panel.style.display === 'none'); });
-				header.addEventListener('click', function (event) {
-					if (event.target.closest('button')) return;
-					setOpen(panel.style.display === 'none');
-				});
-			});
 			root.querySelectorAll('.trak-profile-toggle').forEach(function (button) {
 				button.addEventListener('click', function () {
 					var field = button.parentNode.querySelector('.trak-profile-pass');
@@ -295,13 +260,6 @@ class Trackserver_Frontend_Profile {
 		</script>
 		<style>
 			.trak-profile { max-width: 100%; }
-			.trak-profile-accordion-item { border: 1px solid #ddd; border-radius: 4px; margin: 0 0 .75rem; overflow: hidden; }
-			.trak-profile-accordion-item .accordion-button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 1rem; cursor: pointer; }
-			.trak-profile-accordion-item .accordion-header { margin: 0; }
-			.trak-profile-accordion-item .accordion-collapse { padding: 0 1rem; }
-			.trak-profile-accordion-item .accordion-body { padding: .25rem 0 1rem; }
-			.trak-profile-accordion-item .trak-profile-section { margin: 0; }
-			.trak-profile-accordion-item .trak-profile-accordion-toggle { flex: 0 0 auto; }
 			.trak-profile-section { margin: 0 0 2rem; }
 			.trak-profile-table-wrap { overflow-x: auto; }
 			.trak-profile-table { width: 100%; border-collapse: collapse; }
