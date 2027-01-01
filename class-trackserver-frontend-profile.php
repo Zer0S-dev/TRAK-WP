@@ -259,109 +259,331 @@ class Trackserver_Frontend_Profile {
 		}());
 		</script>
 		<style>
-			/* Base layout */
+			/* Trackserver frontend profile — styles scoped to the shortcode */
 			.trak-profile {
-				max-width: 100%;
+				--trak-surface: #fff;
+				--trak-surface-soft: #f7f9fc;
+				--trak-border: #e2e8f0;
+				--trak-text: #172033;
+				--trak-muted: #64748b;
+				--trak-primary: #176b70;
+				--trak-primary-hover: #10565a;
+				--trak-danger: #b42318;
+				--trak-radius: 14px;
+				--trak-shadow: 0 8px 24px rgba(15, 23, 42, .05);
+				width: 100%;
+				color: var(--trak-text);
+				font-size: 15px;
+				line-height: 1.55;
+		}
+
+			.trak-profile *,
+			.trak-profile *::before,
+			.trak-profile *::after {
+				box-sizing: border-box;
 			}
 
 			.trak-profile-section {
-				margin: 0 0 2rem;
+				margin: 0 0 24px;
+				padding: clamp(18px, 3vw, 28px);
+				background: var(--trak-surface);
+				border: 1px solid var(--trak-border);
+				border-radius: var(--trak-radius);
+				box-shadow: var(--trak-shadow);
+			}
+
+			.trak-profile-section h3 {
+				margin: 0 0 8px;
+				color: var(--trak-text);
+				font-size: clamp(19px, 2vw, 23px);
+				font-weight: 700;
+				line-height: 1.25;
+				letter-spacing: -.02em;
+			}
+
+			.trak-profile-section > p {
+				margin: 0 0 18px;
+				color: var(--trak-muted);
 			}
 
 			.trak-profile-notice {
-				margin-bottom: 1.25rem;
+				margin: 0 0 20px;
+				padding: 12px 16px;
+				color: #155e63;
+				background: #effafa;
+				border: 1px solid #b8e3e3;
+				border-left: 4px solid var(--trak-primary);
+				border-radius: 9px;
 			}
 
-			/* App passwords table */
+			/* App password table */
 			.trak-profile-table-wrap {
+				width: 100%;
+				margin: 18px 0 24px;
 				overflow-x: auto;
+				border: 1px solid var(--trak-border);
+				border-radius: 11px;
+				-webkit-overflow-scrolling: touch;
 			}
 
 			.trak-profile-table {
 				width: 100%;
-				border-collapse: collapse;
+				min-width: 650px;
+				border: 0;
+				border-collapse: separate;
+				border-spacing: 0;
+				background: var(--trak-surface);
 			}
 
-			.trak-profile-table th,
+			.trak-profile-table th {
+				padding: 12px 15px;
+				color: #475569;
+				background: var(--trak-surface-soft);
+				border: 0;
+				border-bottom: 1px solid var(--trak-border);
+				font-size: 12px;
+				font-weight: 700;
+				letter-spacing: .045em;
+				text-align: left;
+				text-transform: uppercase;
+				white-space: nowrap;
+			}
+
 			.trak-profile-table td {
-				padding: .65rem;
-				border-bottom: 1px solid #ddd;
+				padding: 13px 15px;
+				border: 0;
+				border-bottom: 1px solid #edf1f5;
+				color: var(--trak-text);
 				text-align: left;
 				vertical-align: middle;
 			}
 
+			.trak-profile-table tbody tr:last-child td {
+				border-bottom: 0;
+			}
+
+			.trak-profile-table tbody tr:hover {
+				background: #fbfcfe;
+			}
+
 			.trak-profile-pass {
 				display: inline-block;
-				margin-right: .4rem;
+				max-width: 190px;
+				margin-right: 7px;
+				font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+				font-size: 13px;
 				overflow-wrap: anywhere;
+				vertical-align: middle;
 			}
 
 			.trak-profile-inline-form {
 				display: inline;
 			}
 
-			/* New app password form */
+			/* Form controls */
+			.trak-profile-add-form {
+				padding: 18px;
+				background: var(--trak-surface-soft);
+				border: 1px solid var(--trak-border);
+				border-radius: 11px;
+			}
+
 			.trak-profile-add-form > p {
-				margin: 0 0 1rem;
+				margin: 0 0 16px;
+			}
+
+			.trak-profile-add-form > p > label {
+				display: block;
+				margin-bottom: 7px;
+				color: var(--trak-text);
+				font-size: 13px;
+				font-weight: 650;
+			}
+
+			.trak-profile input[type="text"],
+			.trak-profile input[type="password"],
+			.trak-profile select {
+				min-height: 42px;
+				max-width: 100%;
+				padding: 9px 12px;
+				color: var(--trak-text);
+				background: #fff;
+				border: 1px solid #cbd5e1;
+				border-radius: 8px;
+				box-shadow: none;
+				font: inherit;
+				transition: border-color .18s ease, box-shadow .18s ease;
+			}
+
+			.trak-profile input[type="text"]:focus,
+			.trak-profile input[type="password"]:focus,
+			.trak-profile select:focus {
+				border-color: var(--trak-primary);
+				outline: 0;
+				box-shadow: 0 0 0 3px rgba(23, 107, 112, .13);
 			}
 
 			.trak-profile-add-form input[name="password"] {
-				max-width: 100%;
-				margin-right: .4rem;
+				width: min(100%, 360px);
+				margin: 0 8px 8px 0;
 			}
 
 			.trak-profile-add-form fieldset {
 				display: flex;
 				flex-wrap: wrap;
 				align-items: center;
-				gap: .65rem 1.25rem;
-				margin: 1rem 0;
-				padding: .85rem 1rem 1rem;
-				border: 1px solid #ccc;
-				border-radius: 4px;
+				gap: 10px 22px;
+				margin: 14px 0 18px;
+				padding: 13px 16px 15px;
+				background: #fff;
+				border: 1px solid var(--trak-border);
+				border-radius: 9px;
 			}
 
 			.trak-profile-add-form fieldset legend {
-				padding: 0 .35rem;
-				font-weight: 600;
+				padding: 0 6px;
+				color: #475569;
+				font-size: 12px;
+				font-weight: 700;
+				letter-spacing: .04em;
+				text-transform: uppercase;
 			}
 
 			.trak-profile-add-form fieldset label {
 				display: inline-flex;
 				align-items: center;
-				gap: .4rem;
+				gap: 8px;
 				margin: 0;
+				color: var(--trak-text);
+				font-size: 14px;
 				cursor: pointer;
 			}
 
 			.trak-profile-add-form fieldset input[type="checkbox"] {
+				width: 16px;
+				height: 16px;
 				margin: 0;
+				accent-color: var(--trak-primary);
+			}
+
+			/* Buttons — scoped to avoid changing the theme globally */
+			.trak-profile .button {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				min-height: 38px;
+				padding: 8px 13px;
+				color: #334155;
+				background: #fff;
+				border: 1px solid #cbd5e1;
+				border-radius: 8px;
+				box-shadow: none;
+				font-size: 13px;
+				font-weight: 650;
+				line-height: 1.2;
+				text-decoration: none;
+				cursor: pointer;
+				transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+			}
+
+			.trak-profile .button:hover {
+				color: #0f172a;
+				background: #f8fafc;
+				border-color: #94a3b8;
+			}
+
+			.trak-profile .button:active {
+				transform: translateY(1px);
+			}
+
+			.trak-profile .button.button-primary {
+				padding-right: 17px;
+				padding-left: 17px;
+				color: #fff;
+				background: var(--trak-primary);
+				border-color: var(--trak-primary);
+			}
+
+			.trak-profile .button.button-primary:hover {
+				color: #fff;
+				background: var(--trak-primary-hover);
+				border-color: var(--trak-primary-hover);
 			}
 
 			/* OsmAnd profile */
+			.trak-profile-osmand > p strong {
+				color: var(--trak-text);
+			}
+
 			.trak-profile-url-row {
-				display: flex;
-				flex-wrap: wrap;
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) auto auto;
 				align-items: center;
-				gap: .75rem;
+				gap: 10px 12px;
+				margin-top: 12px;
 			}
 
 			.trak-profile-url-row code {
-				flex: 1 1 24rem;
+				grid-column: 1 / -1;
+				display: block;
+				width: 100%;
+				padding: 13px 15px;
+				color: #164e63;
+				background: #f1f7f9;
+				border: 1px solid #d5e7eb;
+				border-radius: 9px;
+				font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+				font-size: 12px;
+				line-height: 1.6;
 				overflow-wrap: anywhere;
 				white-space: normal;
 			}
 
-			/* Small screens */
-			@media (max-width: 600px) {
-				.trak-profile-table th,
-				.trak-profile-table td {
-					padding: .5rem;
+			.trak-profile-url-row label {
+				margin: 0;
+				color: var(--trak-muted);
+				font-size: 13px;
+				font-weight: 600;
+			}
+
+			.trak-profile-url-row select {
+				min-width: 150px;
+			}
+
+			@media (max-width: 640px) {
+				.trak-profile-section {
+					padding: 17px;
+					border-radius: 11px;
+				}
+
+				.trak-profile-add-form {
+					padding: 14px;
 				}
 
 				.trak-profile-add-form input[name="password"] {
 					width: 100%;
-					margin: 0 0 .5rem;
+					margin: 0 0 9px;
+				}
+
+				.trak-profile-url-row {
+					grid-template-columns: 1fr;
+					align-items: stretch;
+				}
+
+				.trak-profile-url-row code {
+					grid-column: auto;
+				}
+
+				.trak-profile-url-row select {
+					width: 100%;
+				}
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.trak-profile *,
+				.trak-profile *::before,
+				.trak-profile *::after {
+					transition: none !important;
 				}
 			}
 		</style>
