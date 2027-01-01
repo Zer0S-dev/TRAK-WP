@@ -185,8 +185,23 @@ class Trackserver_Frontend_Profile {
 				<p><strong><?php esc_html_e( 'Online tracking web address:', 'trackserver' ); ?></strong></p>
 				<div class="trak-profile-url-row">
 					<code id="trak-profile-osmand-url"><?php echo esc_html( $osmand ); ?></code>
-					<button type="button" class="button" id="trak-profile-copy-url"><?php esc_html_e( 'Copy', 'trackserver' ); ?></button>
+					<label for="trak-profile-osmand-password"><?php esc_html_e( 'Password to include:', 'trackserver' ); ?></label>
+					<select id="trak-profile-osmand-password" <?php disabled( empty( $passwords ) ); ?>>
+						<?php foreach ( $passwords as $index => $entry ) :
+							$copy_password = isset( $entry['password'] ) ? (string) $entry['password'] : '';
+							if ( '' === $copy_password ) {
+								continue;
+						}
+						$copy_created = isset( $entry['created'] ) ? $entry['created'] : sprintf( __( 'Password %d', 'trackserver' ), $index + 1 );
+						?>
+						<option value="<?php echo esc_attr( $copy_password ); ?>"><?php echo esc_html( $copy_created ); ?></option>
+						<?php endforeach; ?>
+					</select>
+					<button type="button" class="button" id="trak-profile-copy-url" <?php disabled( empty( $passwords ) ); ?>><?php esc_html_e( 'Copy', 'trackserver' ); ?></button>
 				</div>
+				<?php if ( empty( $passwords ) ) : ?>
+					<p><?php esc_html_e( 'Create an app password first to copy the URL with credentials.', 'trackserver' ); ?></p>
+				<?php endif; ?>
 			</section>
 		</div>
 		<script>
@@ -226,8 +241,9 @@ class Trackserver_Frontend_Profile {
 			});
 			var copy = root.querySelector('#trak-profile-copy-url');
 			var url = root.querySelector('#trak-profile-osmand-url');
-			if (copy && url) copy.addEventListener('click', function () {
-				var value = url.textContent;
+			var passwordSelect = root.querySelector('#trak-profile-osmand-password');
+			if (copy && url && passwordSelect) copy.addEventListener('click', function () {
+				var value = url.textContent.replace('/**********/', '/' + encodeURIComponent(passwordSelect.value) + '/');
 				if (navigator.clipboard && window.isSecureContext) {
 					navigator.clipboard.writeText(value).then(function () { copy.textContent = '<?php echo esc_js( __( 'Copied', 'trackserver' ) ); ?>'; });
 				} else {
