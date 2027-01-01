@@ -11,6 +11,8 @@ if ( ! defined( 'TRACKSERVER_PLUGIN_DIR' ) ) {
 
 class Trackserver_Frontend_Profile {
 
+	private $trackserver;
+
 	/**
 	 * Register the frontend profile shortcode.
 	 *
@@ -212,7 +214,13 @@ class Trackserver_Frontend_Profile {
 			if (generate && password) generate.addEventListener('click', function () {
 				var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%';
 				var value = '';
-				for (var i = 0; i < 24; i++) value += chars.charAt(Math.floor(Math.random() * chars.length));
+				var random = new Uint32Array(24);
+				if (window.crypto && window.crypto.getRandomValues) {
+					window.crypto.getRandomValues(random);
+					for (var i = 0; i < random.length; i++) value += chars.charAt(random[i] % chars.length);
+				} else {
+					for (var j = 0; j < 24; j++) value += chars.charAt(Math.floor(Math.random() * chars.length));
+				}
 				password.value = value;
 				password.type = 'text';
 			});
