@@ -259,16 +259,111 @@ class Trackserver_Frontend_Profile {
 		}());
 		</script>
 		<style>
-			.trak-profile { max-width: 100%; }
-			.trak-profile-section { margin: 0 0 2rem; }
-			.trak-profile-table-wrap { overflow-x: auto; }
-			.trak-profile-table { width: 100%; border-collapse: collapse; }
-			.trak-profile-table th, .trak-profile-table td { padding: .65rem; border-bottom: 1px solid #ddd; text-align: left; }
-			.trak-profile-pass { display: inline-block; margin-right: .4rem; overflow-wrap: anywhere; }
-			.trak-profile-inline-form { display: inline; }
-			.trak-profile-add-form fieldset label { margin-right: 1rem; }
-			.trak-profile-url-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
-			.trak-profile-url-row code { flex: 1 1 24rem; overflow-wrap: anywhere; white-space: normal; }
+			/* Base layout */
+			.trak-profile {
+				max-width: 100%;
+			}
+
+			.trak-profile-section {
+				margin: 0 0 2rem;
+			}
+
+			.trak-profile-notice {
+				margin-bottom: 1.25rem;
+			}
+
+			/* App passwords table */
+			.trak-profile-table-wrap {
+				overflow-x: auto;
+			}
+
+			.trak-profile-table {
+				width: 100%;
+				border-collapse: collapse;
+			}
+
+			.trak-profile-table th,
+			.trak-profile-table td {
+				padding: .65rem;
+				border-bottom: 1px solid #ddd;
+				text-align: left;
+				vertical-align: middle;
+			}
+
+			.trak-profile-pass {
+				display: inline-block;
+				margin-right: .4rem;
+				overflow-wrap: anywhere;
+			}
+
+			.trak-profile-inline-form {
+				display: inline;
+			}
+
+			/* New app password form */
+			.trak-profile-add-form > p {
+				margin: 0 0 1rem;
+			}
+
+			.trak-profile-add-form input[name="password"] {
+				max-width: 100%;
+				margin-right: .4rem;
+			}
+
+			.trak-profile-add-form fieldset {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: .65rem 1.25rem;
+				margin: 1rem 0;
+				padding: .85rem 1rem 1rem;
+				border: 1px solid #ccc;
+				border-radius: 4px;
+			}
+
+			.trak-profile-add-form fieldset legend {
+				padding: 0 .35rem;
+				font-weight: 600;
+			}
+
+			.trak-profile-add-form fieldset label {
+				display: inline-flex;
+				align-items: center;
+				gap: .4rem;
+				margin: 0;
+				cursor: pointer;
+			}
+
+			.trak-profile-add-form fieldset input[type="checkbox"] {
+				margin: 0;
+			}
+
+			/* OsmAnd profile */
+			.trak-profile-url-row {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: .75rem;
+			}
+
+			.trak-profile-url-row code {
+				flex: 1 1 24rem;
+				overflow-wrap: anywhere;
+				white-space: normal;
+			}
+
+			/* Small screens */
+			@media (max-width: 600px) {
+				.trak-profile-table th,
+				.trak-profile-table td {
+					padding: .5rem;
+				}
+
+				.trak-profile-add-form input[name="password"] {
+					width: 100%;
+					margin: 0 0 .5rem;
+				}
+			}
 		</style>
 		<?php
 		return ob_get_clean();
